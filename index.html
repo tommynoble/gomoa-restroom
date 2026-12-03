@@ -90,6 +90,20 @@ tfoot td{font-weight:700;border-bottom:0}
 .gal figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
 .gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
 .gnav button,.lb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.after{background:var(--tint);border-radius:16px;padding:20px;margin-top:24px}
+.after h2{margin-top:0!important}
+.after .note{margin:0 0 14px}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.bcard{margin:0}
+.bimg{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#1c1e1d}
+.bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.bimg img.now{opacity:0}.bcard.today .bimg img.now{opacity:1}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px}
+.tog{display:flex;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tog button{flex:1;min-height:40px;border:0;background:var(--bg);color:var(--soft);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.tog button[aria-pressed=true]{background:var(--green);color:var(--onG)}
+.bcard figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+@media(max-width:700px){.ba{grid-template-columns:minmax(0,1fr)}.bimg{aspect-ratio:4/5}}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "hero" "side" "story"}.side{position:static!important;grid-row:auto!important;margin:8px 0 4px}.title{padding-bottom:14px}.org{border-bottom:0}}
 @media(max-width:520px){.uses{grid-template-columns:minmax(0,1fr)}th:nth-child(3),td:nth-child(3){display:none}}
 </style>
@@ -103,6 +117,11 @@ tfoot td{font-weight:700;border-bottom:0}
   </div>
   <div class="a-story">
    <article class="story">
+    <div class="after" id="after">
+     <h2>What your gift will build</h2>
+     <p class="note">Tap <b>Today</b> to see the block as it is now, and <b>After</b> to see the plan. The "after" pictures are artist's impressions made from our real photos, not photos of finished work.</p>
+     <div class="ba" id="ba"></div>
+    </div>
     <h2>Why this matters</h2>
     <p>For the past seven years, the students and teachers at Methodist School in Gomoa Awombrew (near Agona Swedru, Ghana) have gone without a functional restroom.</p>
     <p>Today, the school's 4-stall KVIP facility stands completely abandoned and unsafe. The roof has caved in, leaving rotted wooden beams exposed to the sky. The wooden doors have been ripped off their hinges, the floors are buried under concrete rubble and weeds, and the interior walls are covered in dampness and algae. Every single day, children trying to focus on their education are forced to leave the school compound or use unsafe, unsanitary spaces just to relieve themselves — a daily reality that compromises their health, safety and basic dignity.</p>
@@ -273,6 +292,21 @@ const photos = [
   ["rear-pit", "The overgrown rear pit area"],
   ["rear-pipes", "The back of the block with its four vent pipes"]
 ];
+// before / after
+const pairs = [
+  ["front", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225054_264db12b-43db-4079-ad62-b75c4a1f7584.png", "The front: new roof, doors and fresh paint"],
+  ["inside-door", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225756_c6b7b6e8-7141-405d-9ade-6f385d02f428.png", "Inside: clean floors, new doors and toilet seats"],
+  ["side", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225054_74c54ff7-9bf2-4ddb-aee8-4c0e05a69c5e.png", "The side: sealed roof and repaired walls"]
+];
+$("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard"><div class="bimg"><img src="${esc(a)}" alt="Artist's impression: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Artist's impression</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
+$("ba").addEventListener("click", e => {
+  const b = e.target.closest(".tog button"); if (!b) return;
+  const card = b.closest(".bcard"), today = b.dataset.v === "today";
+  card.classList.toggle("today", today);
+  card.querySelector(".tag").textContent = today ? "Today" : "Artist's impression";
+  card.querySelectorAll(".tog button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+});
+
 // main photo: automatic slideshow
 {
   const slides = [["front", "The abandoned 4-stall KVIP block on the school grounds"], ...photos];
