@@ -59,7 +59,7 @@ h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:700}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"title side" "hero side" "story side";column-gap:48px;align-items:start;padding-bottom:64px}
 .title{grid-area:title}.a-hero{grid-area:hero}.a-story{grid-area:story}
 .hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#1c1e1d}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .9s ease}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .6s ease}
 .hero img.on{opacity:1}
 .hero .lbl{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 34px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
 .dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:2px}
@@ -97,6 +97,7 @@ tfoot td{font-weight:700;border-bottom:0}
 .bcard{margin:0}
 .bimg{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:3/4;background:#1c1e1d}
 .bimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.bimg img.now{z-index:1}.bimg .tag{z-index:2}
 .bimg img.now{opacity:0}.bcard.today .bimg img.now{opacity:1}
 .tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px}
 .tog{display:flex;margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -305,7 +306,7 @@ const pairs = [
   ["inside-door", "photos/after-inside.jpg", "Inside: cleared floors, new doors and fresh walls"],
   ["side", "photos/after-side.jpg", "The side: sealed roof and repaired walls"]
 ];
-$("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard"><div class="bimg"><img src="${esc(a)}" alt="Planned look: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Planned look</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
+$("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard today"><div class="bimg"><img src="${esc(a)}" alt="Planned look: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Today</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="true">Today</button><button type="button" data-v="after" aria-pressed="false">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
 $("ba").addEventListener("click", e => {
   const b = e.target.closest(".tog button"); if (!b) return;
   const card = b.closest(".bcard"), today = b.dataset.v === "today";
@@ -329,7 +330,7 @@ $("ba").addEventListener("click", e => {
     imgs[at].classList.add("on"); db[at].classList.add("on"); lbl.textContent = slides[at][1];
   };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const start = () => { if (!still && !timer) timer = setInterval(() => go(at + 1), 4000); };
+  const start = () => { if (!still && !timer) timer = setInterval(() => go(at + 1), 2500); };
   const stop = () => { clearInterval(timer); timer = null; };
   db.forEach((b, i) => b.addEventListener("click", () => { stop(); go(i); start(); }));
   hero.addEventListener("mouseenter", stop); hero.addEventListener("mouseleave", start);
