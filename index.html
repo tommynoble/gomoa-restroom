@@ -119,7 +119,7 @@ tfoot td{font-weight:700;border-bottom:0}
    <article class="story">
     <div class="after" id="after">
      <h2>What your gift will build</h2>
-     <p class="note">Tap <b>Today</b> to see the block as it is now, and <b>After</b> to see the plan. The "after" pictures are artist's impressions made from our real photos, not photos of finished work.</p>
+     <p class="note">Tap <b>Today</b> to see the block as it is now, and <b>After</b> to see how it will look once it's fixed. The "after" pictures are previews made from our real photos, not photos of finished work.</p>
      <div class="ba" id="ba"></div>
     </div>
     <h2>Why this matters</h2>
@@ -298,12 +298,12 @@ const pairs = [
   ["inside-door", "photos/after-inside.jpg", "Inside: cleared floors, new doors and fresh walls"],
   ["side", "photos/after-side.jpg", "The side: sealed roof and repaired walls"]
 ];
-$("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard"><div class="bimg"><img src="${esc(a)}" alt="Artist's impression: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Artist's impression</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
+$("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard"><div class="bimg"><img src="${esc(a)}" alt="Planned look: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Planned look</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
 $("ba").addEventListener("click", e => {
   const b = e.target.closest(".tog button"); if (!b) return;
   const card = b.closest(".bcard"), today = b.dataset.v === "today";
   card.classList.toggle("today", today);
-  card.querySelector(".tag").textContent = today ? "Today" : "Artist's impression";
+  card.querySelector(".tag").textContent = today ? "Today" : "Planned look";
   card.querySelectorAll(".tog button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
 });
 
