@@ -51,8 +51,14 @@ h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:700}
 .title h1{font-size:clamp(28px,3.6vw,40px);max-width:24ch}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"title side" "hero side" "story side";column-gap:48px;align-items:start;padding-bottom:64px}
 .title{grid-area:title}.a-hero{grid-area:hero}.a-story{grid-area:story}
-.hero{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
-.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#1c1e1d}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:0;transition:opacity .9s ease}
+.hero img.on{opacity:1}
+.hero .lbl{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 34px;color:#fff;font-size:15px;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:2px}
+.dots button{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.5);transition:width .3s}
+.dots button.on::before{width:20px;border-radius:4px;background:#fff}
 .hcap{font-size:13px;color:var(--soft);margin:6px 0 0}
 .org{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
 .org .av{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--green)}
@@ -84,8 +90,8 @@ tfoot td{font-weight:700;border-bottom:0}
  <div class="grid">
   <header class="title"><h1>Restoring dignity: help rebuild the school restroom in Gomoa Awombrew, Ghana</h1></header>
   <div class="a-hero">
-   <div class="hero"><img src="photos/front.jpg" alt="The abandoned 4-stall restroom block at Methodist School, with an open doorway and a broken roof" width="600" height="800"></div>
-   <p class="hcap">The restroom block today, at Methodist School, Gomoa Awombrew.</p>
+   <div class="hero" id="hero" aria-roledescription="slideshow" aria-label="Photos of the restroom block"><img class="on" src="photos/front.jpg" alt="The abandoned 4-stall restroom block at Methodist School, with an open doorway and a broken roof" width="600" height="800"><div class="lbl" id="hlbl">The abandoned 4-stall KVIP block on the school grounds</div><div class="dots" id="dots"></div></div>
+   <p class="hcap">The restroom block today, at Methodist School, Gomoa Awombrew. Photos change automatically.</p>
    <div class="org"><img class="av" src="photos/thabicare.jpg" alt="ThabiCare Foundation" width="56" height="56"><p><b>ThabiCare Foundation</b> is organising this fundraiser with family and friends.<br><small>Methodist School, Gomoa Awombrew · near Agona Swedru, Central Region, Ghana</small></p></div>
   </div>
   <div class="a-story">
@@ -260,6 +266,28 @@ const photos = [
   ["rear-pit", "The overgrown rear pit area"],
   ["rear-pipes", "The back of the block with its four vent pipes"]
 ];
+// main photo: automatic slideshow
+{
+  const slides = [["front", "The abandoned 4-stall KVIP block on the school grounds"], ...photos];
+  const hero = $("hero"), lbl = $("hlbl"), dots = $("dots");
+  hero.insertAdjacentHTML("afterbegin", slides.slice(1).map(([f, c]) => `<img src="photos/${esc(f)}.jpg" alt="${esc(c)}" width="600" height="800" loading="lazy">`).join(""));
+  const imgs = [hero.querySelector("img.on"), ...[...hero.querySelectorAll("img")].filter(i => !i.classList.contains("on"))];
+  dots.innerHTML = slides.map((x, i) => `<button type="button" aria-label="Photo ${i + 1}"${i ? "" : ' class="on"'}></button>`).join("");
+  const db = [...dots.children];
+  let at = 0, timer = null;
+  const go = i => {
+    imgs[at].classList.remove("on"); db[at].classList.remove("on");
+    at = (i + slides.length) % slides.length;
+    imgs[at].classList.add("on"); db[at].classList.add("on"); lbl.textContent = slides[at][1];
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const start = () => { if (!still && !timer) timer = setInterval(() => go(at + 1), 4000); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  db.forEach((b, i) => b.addEventListener("click", () => { stop(); go(i); start(); }));
+  hero.addEventListener("mouseenter", stop); hero.addEventListener("mouseleave", start);
+  document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  start();
+}
 const gal = $("gal");
 gal.innerHTML = photos.map(([f, c], i) => `<figure><button type="button" data-i="${i}"><img src="photos/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy" width="600" height="800"></button><figcaption>${esc(c)}</figcaption></figure>`).join("");
 const step = d => gal.scrollBy({ left: d * gal.clientWidth * 0.8, behavior: "smooth" });
