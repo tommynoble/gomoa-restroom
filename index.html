@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebuild the School Restroom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, trustworthy, familiar — a mainstream fundraising page
+   IDEA: the classic campaign page: story on the left, donation card pinned on the right
+   PICTURE: the real photo of the abandoned block as hero, then a swipeable photo gallery of the damage
+   COLOUR and TYPE: white ground, near-black ink, one fundraising green; DM Sans throughout
+   LAYOUT: slim top bar, title, two columns (story | sticky card), stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121513);--ink:light-dark(#1c1e1d,#eef1ef);--soft:light-dark(#5f6662,#a6aeaa);--line:light-dark(#e6e9e7,#2a302d);--tint:light-dark(#f4f7f5,#1a1f1c);--green:light-dark(#0b8a4f,#2fc27e);--gdeep:light-dark(#07703f,#5bd99a);--onG:light-dark(#fff,#08130d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border-radius:12px;border:0;background:var(--green);color:var(--onG);font:700 17px "DM Sans",sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--tint);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.05)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:var(--onG);font-style:normal;font-size:15px}
+.top .btn{width:auto;min-height:42px;padding:0 20px;font-size:15px}
+</style>
+<nav class="top"><div class="wrap">
+ <div class="logo"><i>T</i>ThabiCare Foundation</div>
+ <button class="btn" type="button" data-open>Donate</button>
+</div></nav>
+
+<style>
+.title{padding:28px 0 18px}
+.title h1{font-size:clamp(28px,3.6vw,40px);max-width:24ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-template-areas:"title side" "hero side" "story side";column-gap:48px;align-items:start;padding-bottom:64px}
+.title{grid-area:title}.a-hero{grid-area:hero}.a-story{grid-area:story}
+.hero{border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.hero img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hcap{font-size:13px;color:var(--soft);margin:6px 0 0}
+.org{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.org .av{width:44px;height:44px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-weight:700;color:var(--green);flex:none}
+.org p{margin:0;font-size:15px}.org small{color:var(--soft)}
+.story h2{font-size:22px;margin:28px 0 10px}
+.story p,.story li{max-width:66ch}
+.story ul{padding-left:20px;margin:0}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
+.use{background:var(--tint);border-radius:12px;padding:16px}
+.use h3{font-size:16px;margin-bottom:4px}.use p{margin:0;font-size:15px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--soft);font-weight:500;font-size:14px}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tfoot td{font-weight:700;border-bottom:0}
+.note{color:var(--soft);font-size:15px}
+.galw{position:relative}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(220px,62vw);margin:0;scroll-snap-align:start}
+.gal button{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:var(--tint);aspect-ratio:3/4}
+.gal img{display:block;width:100%;height:100%;object-fit:cover}
+.gal figcaption{font-size:13px;color:var(--soft);margin-top:6px;line-height:1.35}
+.gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.gnav button,.lb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "hero" "side" "story"}.side{position:static!important;grid-row:auto!important;margin:8px 0 4px}.title{padding-bottom:14px}.org{border-bottom:0}}
+@media(max-width:520px){.uses{grid-template-columns:minmax(0,1fr)}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+<main class="wrap">
+ <div class="grid">
+  <header class="title"><h1>Restoring dignity: help rebuild the school restroom in Gomoa Awombrew, Ghana</h1></header>
+  <div class="a-hero">
+   <div class="hero"><img src="photos/front.jpg" alt="The abandoned 4-stall restroom block at Methodist School, with an open doorway and a broken roof" width="600" height="800"></div>
+   <p class="hcap">The restroom block today, at Methodist School, Gomoa Awombrew.</p>
+   <div class="org"><div class="av">T</div><p><b>ThabiCare Foundation</b> is organising this fundraiser with family and friends.<br><small>Methodist School, Gomoa Awombrew · near Agona Swedru, Central Region, Ghana</small></p></div>
+  </div>
+  <div class="a-story">
+   <article class="story">
+    <h2>Why this matters</h2>
+    <p>For the past seven years, the students and teachers at Methodist School in Gomoa Awombrew (near Agona Swedru, Ghana) have gone without a functional restroom.</p>
+    <p>Today, the school's 4-stall KVIP facility stands completely abandoned and unsafe. The roof has caved in, leaving rotted wooden beams exposed to the sky. The wooden doors have been ripped off their hinges, the floors are buried under concrete rubble and weeds, and the interior walls are covered in dampness and algae. Every single day, children trying to focus on their education are forced to leave the school compound or use unsafe, unsanitary spaces just to relieve themselves — a daily reality that compromises their health, safety and basic dignity.</p>
+    <p>No child should have to choose between staying in class and having access to a safe, clean restroom. By rehabilitating this facility, we can give these students a hygienic, private and dignified place where they can focus on learning and thriving.</p>
+    <h2>The facility today</h2>
+    <p class="note">Swipe or use the arrows. Tap a photo to see it larger.</p>
+    <div class="galw">
+     <div class="gal" id="gal" tabindex="0" aria-label="Photos of the restroom block"></div>
+     <div class="gnav"><button type="button" id="gp" aria-label="Previous photos">‹</button><button type="button" id="gn" aria-label="Next photos">›</button></div>
+    </div>
+    <h2>How your gift will be used</h2>
+    <p>ThabiCare Foundation is partnering directly with local builders in Agona Swedru to fully rehabilitate the existing 4-stall block. Every dollar goes to materials and skilled local workmanship.</p>
+    <div class="uses">
+     <div class="use"><h3>Roof and timber</h3><p>Aluminium roofing sheets (0.3 gauge), new rafters and heavy-duty nails.</p></div>
+     <div class="use"><h3>Doors that lock</h3><p>Four custom wooden doors and frames from Sidesh Wood Works.</p></div>
+     <div class="use"><h3>Sanitation and masonry</h3><p>20 bags of cement, sand and stone, plus four KVIP seats and vent pipes.</p></div>
+     <div class="use"><h3>Finishing and labour</h3><p>Two 20L buckets of paint and wages for masons, carpenters, plumbers and painters.</p></div>
+    </div>
+    <h2>Verified material quotes</h2>
+    <p class="note">From suppliers in Agona Swedru, in Ghana cedis. The rest of the $2,000 goal covers the 4 KVIP seats and vent pipes, replacement rafters, sand and stone for screeding and plastering, and wages for masons, carpenters, plumbers and painters. Copies of the vendor quotes are available on request.</p>
+    <table>
+     <thead><tr><th>Item</th><th class="r">Qty</th><th class="r">Unit</th><th class="r">Cost</th></tr></thead>
+     <tbody id="quotes"></tbody>
+     <tfoot><tr><td>Materials subtotal</td><td></td><td></td><td class="r" id="qsum"></td></tr></tfoot>
+    </table>
+   </article>
+  </div>
+
+<style>
+.side{grid-area:side;grid-row:1/4;position:sticky;top:84px;margin-top:28px}
+.card{background:var(--bg)}
+.copied:empty{display:none}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.amt{font-size:30px;font-weight:700;line-height:1}
+.amt small{font-size:16px;font-weight:400;color:var(--soft)}
+.meter{height:8px;border-radius:4px;background:var(--line);margin:14px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width 1.2s ease}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--soft);margin-bottom:18px}
+.meta b{color:var(--ink)}
+.stackb{display:grid;gap:10px}
+.gl{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.gl h3{font-size:16px;margin-bottom:6px;display:flex;justify-content:space-between}
+.gl h3 span{font-weight:400;color:var(--soft);font-size:14px}
+.gv{display:flex;align-items:center;gap:12px;padding:9px 0}
+.gv .ic{width:36px;height:36px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--green);flex:none}
+.gv.wait .ic{color:var(--soft)}
+.gv .nm{flex:1;line-height:1.3}
+.gv .nm small{display:block;color:var(--soft);font-size:13px}
+.gv .v{font-weight:700;white-space:nowrap}
+.gv.wait .v{color:var(--soft);font-weight:400;font-size:14px}
+.copied{font-size:14px;color:var(--green);min-height:1.2em;margin:8px 0 0;text-align:center}
+</style>
+  <aside class="side">
+   <div class="card">
+    <div class="amt" id="raised">$0 <small>raised</small></div>
+    <div class="meter" role="progressbar" aria-label="Amount raised" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="fill"></i></div>
+    <div class="meta"><span><b id="goal">$2,000</b> goal</span><span><b id="pct">0%</b> · <b id="left">$0</b> to go</span></div>
+    <div class="stackb">
+     <button class="btn" type="button" data-open>Donate now</button>
+     <button class="btn alt" type="button" id="share">Share</button>
+    </div>
+    <p class="copied" id="sharemsg" aria-live="polite"></p>
+    <div class="gl">
+     <h3>Givers <span id="ngive"></span></h3>
+     <div id="glist"></div>
+     <p class="note" style="font-size:13px;margin:8px 0 0">Each person's share is $250.</p>
+    </div>
+   </div>
+  </aside>
+ </div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.lb{background:rgba(0,0,0,.88)}
+.ov.on{display:flex}
+.dlg{background:var(--bg);border-radius:18px;max-width:440px;width:100%;padding:24px;max-height:90vh;overflow:auto}
+.dlg header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dlg h2{font-size:22px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--tint);color:var(--ink);font-size:22px;cursor:pointer}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 16px}
+.chip{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--soft)}
+.chip b{display:block;font-size:20px;color:var(--ink)}
+.way{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.way h3{font-size:15px;color:var(--soft);font-weight:500}
+.way .num{font-size:22px;font-weight:700;margin:2px 0 10px;white-space:nowrap}
+.memo{background:var(--tint);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 14px}
+.sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sh a{min-height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--soft);text-align:center}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dt">
+ <div class="dlg">
+  <header><h2 id="dt">Make a donation</h2><button class="x" type="button" id="close" aria-label="Close">×</button></header>
+  <div class="chips">
+   <div class="chip"><b>$10</b>nails</div>
+   <div class="chip"><b>$50</b>a stall door</div>
+   <div class="chip"><b>$100</b>roof sheets</div>
+  </div>
+  <div class="way"><h3>Zelle (US)</h3><div class="num">540 270 8387</div><button class="btn" type="button" id="cz">Copy Zelle number</button></div>
+  <div class="way"><h3>MTN Mobile Money (Ghana)</h3><div class="num" style="font-size:17px">Number on request</div><span class="note">Message the organiser for the MoMo number.</span></div>
+  <div class="memo">Add the memo <b>Gomoa Awombrew School Project</b> so your gift is counted.</div>
+  <p class="copied" id="dmsg" aria-live="polite"></p>
+  <h3 style="font-size:15px;margin:6px 0 8px">Share with others</h3>
+  <div class="sh"><a id="wa" href="#">WhatsApp</a><a id="fb" href="#">Facebook</a><a id="em" href="#">Email</a></div>
+ </div>
+</div>
+<div class="ov lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+ <figure style="margin:0;max-width:min(560px,100%);width:100%;text-align:center">
+  <img id="lbi" alt="" style="max-width:100%;max-height:76vh;border-radius:12px;display:block;margin:0 auto">
+  <figcaption id="lbc" style="color:#fff;font-size:15px;margin:10px 0"></figcaption>
+  <div style="display:flex;gap:10px;justify-content:center"><button type="button" id="lbp" aria-label="Previous photo">‹</button><button type="button" id="lbx" aria-label="Close">×</button><button type="button" id="lbn" aria-label="Next photo">›</button></div>
+ </figure>
+</div>
+<footer><div class="wrap">Organised by ThabiCare Foundation with family and friends. Thank you for giving the children of Gomoa Awombrew a safe, clean place at school.</div></footer>
+
+<script>
+{
+// ---- Update these when new gifts come in ----
+const GOAL = 2000, SHARE = 250;
+const givers = [
+  ["LPA", 225], ["Larry", 0], ["Mama Dorcas", 260], ["Ekow", 40],
+  ["Agya Yaw", 10], ["Nana", 100], ["Kwasante", 0], ["Daddy", 0]
+];
+const quotes = [
+  ["Dangote cement", "20 bags", 85, 1700], ["Aluminium roofing sheets (0.3 gauge)", "1 bundle", 2800, 2800],
+  ["Leyland paint", "2 buckets", 430, 860], ["Nails, 3\" and 4\"", "4 boxes", 45, 180],
+  ["Custom wooden stall doors", "4 doors", 550, 2200]
+];
+// ---------------------------------------------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd = n => "$" + n.toLocaleString("en-US");
+const ghs = n => "GH₵" + n.toLocaleString("en-US");
+const $ = id => document.getElementById(id);
+const raised = givers.reduce((a, g) => a + g[1], 0);
+const pct = Math.min(100, raised / GOAL * 100);
+
+$("raised").innerHTML = esc(usd(raised)) + " <small>raised</small>";
+$("goal").textContent = usd(GOAL);
+$("pct").textContent = Math.round(pct) + "%";
+$("left").textContent = usd(Math.max(0, GOAL - raised));
+$("bar").setAttribute("aria-valuenow", Math.round(pct));
+requestAnimationFrame(() => requestAnimationFrame(() => { $("fill").style.width = pct + "%"; }));
+
+const paid = givers.filter(g => g[1] > 0).sort((a, b) => b[1] - a[1]);
+const wait = givers.filter(g => !g[1]);
+$("ngive").textContent = paid.length + " of " + givers.length + " given";
+const ini = n => n.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+$("glist").innerHTML = paid.map(([n, a]) =>
+  `<div class="gv"><div class="ic">${esc(ini(n))}</div><div class="nm">${esc(n)}<small>${a >= SHARE ? "Share complete" : esc(usd(SHARE - a)) + " to complete share"}</small></div><div class="v">${esc(usd(a))}</div></div>`
+).join("") + wait.map(([n]) =>
+  `<div class="gv wait"><div class="ic">${esc(ini(n))}</div><div class="nm">${esc(n)}</div><div class="v">Pending</div></div>`
+).join("");
+
+$("quotes").innerHTML = quotes.map(q => `<tr><td>${esc(q[0])}</td><td class="r">${esc(q[1])}</td><td class="r">${ghs(q[2])}</td><td class="r">${ghs(q[3])}</td></tr>`).join("");
+$("qsum").textContent = ghs(quotes.reduce((a, q) => a + q[3], 0));
+
+
+// photo gallery
+const photos = [
+  ["side", "Weathered walls and an open doorway with no working door"],
+  ["door-off", "A stall door ripped off its hinges, leaning on a rotted frame"],
+  ["inside-door", "Inside the block: rubble, waste and a broken door"],
+  ["stall-inside", "A stall with damp, algae-stained walls and crumbling plaster"],
+  ["floor-debris", "Weeds and waste covering a stall floor"],
+  ["roof", "The caved-in roof: rotted rafters open to the sky"],
+  ["rear-pit", "The overgrown rear pit area"],
+  ["rear-pipes", "The back of the block with its four vent pipes"]
+];
+const gal = $("gal");
+gal.innerHTML = photos.map(([f, c], i) => `<figure><button type="button" data-i="${i}"><img src="photos/${esc(f)}.jpg" alt="${esc(c)}" loading="lazy" width="600" height="800"></button><figcaption>${esc(c)}</figcaption></figure>`).join("");
+const step = d => gal.scrollBy({ left: d * gal.clientWidth * 0.8, behavior: "smooth" });
+$("gp").addEventListener("click", () => step(-1));
+$("gn").addEventListener("click", () => step(1));
+gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+const lb = $("lb"); let cur = 0;
+const show = i => { cur = (i + photos.length) % photos.length; $("lbi").src = "photos/" + photos[cur][0] + ".jpg"; $("lbi").alt = photos[cur][1]; $("lbc").textContent = (cur + 1) + " / " + photos.length + " · " + photos[cur][1]; };
+gal.addEventListener("click", e => { const b = e.target.closest("button[data-i]"); if (!b) return; show(+b.dataset.i); lb.classList.add("on"); $("lbx").focus(); });
+$("lbp").addEventListener("click", () => show(cur - 1));
+$("lbn").addEventListener("click", () => show(cur + 1));
+$("lbx").addEventListener("click", () => lb.classList.remove("on"));
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("on"); });
+document.addEventListener("keydown", e => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") lb.classList.remove("on"); if (e.key === "ArrowLeft") show(cur - 1); if (e.key === "ArrowRight") show(cur + 1); });
+
+// donate dialog
+const ov = $("ov");
+const open = () => { ov.classList.add("on"); $("close").focus(); };
+const shut = () => ov.classList.remove("on");
+document.querySelectorAll("[data-open]").forEach(b => b.addEventListener("click", open));
+$("close").addEventListener("click", shut);
+ov.addEventListener("click", e => { if (e.target === ov) shut(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") shut(); });
+
+// sharing
+const url = location.href.split("#")[0];
+const text = "Help rebuild the 4-stall restroom at Methodist School, Gomoa Awombrew. Students have had no toilet for 7 years. " + usd(raised) + " raised of " + usd(GOAL) + ".";
+$("wa").href = "https://wa.me/?text=" + encodeURIComponent(text + " " + url);
+$("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+$("em").href = "mailto:?subject=" + encodeURIComponent("Help rebuild a school restroom in Ghana") + "&body=" + encodeURIComponent(text + "\n\n" + url);
+async function copy(v, el, ok) { try { await navigator.clipboard.writeText(v); el.textContent = ok; } catch (e) { el.textContent = "Couldn't copy here: " + v; } }
+$("share").addEventListener("click", () => copy(url, $("sharemsg"), "Link copied. Paste it in WhatsApp or anywhere."));
+$("cz").addEventListener("click", () => copy("5402708387", $("dmsg"), "Zelle number copied."));
+}
+</script>
+</body>
+</html>
