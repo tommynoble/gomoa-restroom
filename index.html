@@ -74,7 +74,9 @@ h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0;font-weight:700}
 .story p,.story li{max-width:66ch}
 .story ul{padding-left:20px;margin:0}
 .uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:6px}
-.use{background:var(--tint);border-radius:12px;padding:16px}
+.use{background:var(--tint);border-radius:12px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.ic2{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;color:var(--green)}
+.ic2 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .use h3{font-size:16px;margin-bottom:4px}.use p{margin:0;font-size:15px;color:var(--soft)}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}
@@ -136,10 +138,10 @@ tfoot td{font-weight:700;border-bottom:0}
     <h2>How your gift will be used</h2>
     <p>ThabiCare Foundation is partnering directly with local builders in Agona Swedru to fully rehabilitate the existing 4-stall block. Every dollar goes to materials and skilled local workmanship.</p>
     <div class="uses">
-     <div class="use"><h3>Roof and timber</h3><p>Aluminium roofing sheets (0.3 gauge), new rafters and heavy-duty nails.</p></div>
-     <div class="use"><h3>Doors that lock</h3><p>Four custom wooden doors and frames from Sidesh Wood Works.</p></div>
-     <div class="use"><h3>Sanitation and masonry</h3><p>20 bags of cement, sand and stone, plus four KVIP seats and vent pipes.</p></div>
-     <div class="use"><h3>Finishing and labour</h3><p>Two 20L buckets of paint and wages for masons, carpenters, plumbers and painters.</p></div>
+     <div class="use"><span class="ic2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v9h14v-9"/><path d="M7.5 7.5l3-2.4M13.5 5.1l3 2.4"/><path d="M9 19v-5h6v5"/></svg></span><div><h3>Roof and timber</h3><p>Aluminium roofing sheets (0.3 gauge), new rafters and heavy-duty nails.</p></div></div>
+     <div class="use"><span class="ic2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="1"/><path d="M4 21h16"/><circle cx="14.5" cy="12" r="1"/><path d="M9 7h6M9 16h6"/></svg></span><div><h3>Doors that lock</h3><p>Four custom wooden doors and frames from Sidesh Wood Works.</p></div></div>
+     <div class="use"><span class="ic2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="5" rx=".5"/><rect x="13" y="5" width="8" height="5" rx=".5"/><rect x="3" y="14" width="5" height="5" rx=".5"/><rect x="10" y="14" width="11" height="5" rx=".5"/></svg></span><div><h3>Sanitation and masonry</h3><p>20 bags of cement, sand and stone, plus four KVIP seats and vent pipes.</p></div></div>
+     <div class="use"><span class="ic2" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="6" rx="1.5"/><path d="M17 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-7v3"/><rect x="10.5" y="14" width="3" height="7" rx="1"/></svg></span><div><h3>Finishing and labour</h3><p>Two 20L buckets of paint and wages for masons, carpenters, plumbers and painters.</p></div></div>
     </div>
     <h2>Verified material quotes</h2>
     <p class="note">From suppliers in Agona Swedru, in Ghana cedis. The rest of the $2,000 goal covers the 4 KVIP seats and vent pipes, replacement rafters, sand and stone for screeding and plastering, and wages for masons, carpenters, plumbers and painters. Copies of the vendor quotes are available on request.</p>
