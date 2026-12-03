@@ -294,9 +294,9 @@ const photos = [
 ];
 // before / after
 const pairs = [
-  ["front", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225054_264db12b-43db-4079-ad62-b75c4a1f7584.png", "The front: new roof, doors and fresh paint"],
-  ["inside-door", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225756_c6b7b6e8-7141-405d-9ade-6f385d02f428.png", "Inside: clean floors, new doors and toilet seats"],
-  ["side", "https://d8j0ntlcm91z4.cloudfront.net/user_35sxzZhZQ5USzTcccFtsqAt3Pt5/hf_20261203_225054_74c54ff7-9bf2-4ddb-aee8-4c0e05a69c5e.png", "The side: sealed roof and repaired walls"]
+  ["front", "photos/after-front.jpg", "The front: new roof, doors and fresh paint"],
+  ["inside-door", "photos/after-inside.jpg", "Inside: cleared floors, new doors and fresh walls"],
+  ["side", "photos/after-side.jpg", "The side: sealed roof and repaired walls"]
 ];
 $("ba").innerHTML = pairs.map(([b, a, c], i) => `<figure class="bcard"><div class="bimg"><img src="${esc(a)}" alt="Artist's impression: ${esc(c)}" loading="lazy"><img class="now" src="photos/${esc(b)}.jpg" alt="Today: the same view before repairs" loading="lazy"><span class="tag">Artist's impression</span></div><div class="tog" role="group" aria-label="Choose view"><button type="button" data-v="today" aria-pressed="false">Today</button><button type="button" data-v="after" aria-pressed="true">After</button></div><figcaption>${esc(c)}</figcaption></figure>`).join("");
 $("ba").addEventListener("click", e => {
