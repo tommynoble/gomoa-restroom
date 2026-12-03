@@ -227,7 +227,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(
   </div>
   <div class="way"><h3>Zelle (US)</h3><div class="num">540 270 8387</div><button class="btn" type="button" id="cz">Copy Zelle number</button></div>
   <div class="way"><h3>MTN Mobile Money (Ghana)</h3><div class="num" style="font-size:17px">Number on request</div><span class="note">Message the organiser for the MoMo number.</span></div>
-  <div class="memo">Add the memo <b>Gomoa Awombrew School Project</b> so your gift is counted.</div>
+  <div class="memo">Add the memo <b>Gomoa Awombrew School Project</b> so your gift is counted. Once your gift arrives, <b>your name is added to the givers list</b> on this page.</div>
   <p class="copied" id="dmsg" aria-live="polite"></p>
   <h3 style="font-size:15px;margin:6px 0 8px">Share with others</h3>
   <div class="sh"><a id="wa" href="#">WhatsApp</a><a id="fb" href="#">Facebook</a><a id="em" href="#">Email</a></div>
@@ -372,7 +372,12 @@ $("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURICompon
 $("em").href = "mailto:?subject=" + encodeURIComponent("Help rebuild a school restroom in Ghana") + "&body=" + encodeURIComponent(text + "\n\n" + url);
 async function copy(v, el, ok) { try { await navigator.clipboard.writeText(v); el.textContent = ok; } catch (e) { el.textContent = "Couldn't copy here: " + v; } }
 $("share").addEventListener("click", () => copy(url, $("sharemsg"), "Link copied. Paste it in WhatsApp or anywhere."));
-$("cz").addEventListener("click", () => copy("5402708387", $("dmsg"), "Zelle number copied."));
+$("cz").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText("5402708387"); b.textContent = "Copied"; $("dmsg").textContent = "Zelle number copied. Paste it in your banking app."; }
+  catch (err) { $("dmsg").textContent = "Couldn't copy here. The number is 540 270 8387."; }
+  setTimeout(() => { b.textContent = "Copy Zelle number"; }, 2500);
+});
 }
 </script>
 </body>
